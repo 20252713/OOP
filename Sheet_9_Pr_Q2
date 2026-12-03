@@ -1,0 +1,161 @@
+
+class Employee {
+    protected String name;
+    protected double baseSalary;
+
+    public Employee(String name, double baseSalary) {
+        this.name = name;
+        this.baseSalary = baseSalary;
+    }
+
+    public double calculatePay() {
+        return baseSalary;
+    }
+
+    public double calculatePay(double bonus) {
+        return baseSalary + bonus;
+    }
+
+    public String getDetails() {
+        return "Name: " + name +
+               "\nBase Salary: " + baseSalary;
+    }
+}
+
+class Manager extends Employee {
+    private final String department;
+    private final double bonus;
+
+    public Manager(String name, double baseSalary,
+                   String department, double bonus) {
+        super(name, baseSalary);
+        this.department = department;
+        this.bonus = bonus;
+    }
+
+    @Override
+    public double calculatePay() {
+        return baseSalary + bonus;
+    }
+
+    @Override
+    public String getDetails() {
+        return super.getDetails() +
+               "\nDepartment: " + department +
+               "\nBonus: " + bonus;
+    }
+
+    public String getDepartment() {
+        return department;
+    }
+}
+
+class Developer extends Employee {
+    private final String programmingLanguage;
+
+    public Developer(String name, double baseSalary,
+                     String programmingLanguage) {
+        super(name, baseSalary);
+        this.programmingLanguage = programmingLanguage;
+    }
+
+    @Override
+    public double calculatePay() {
+        return baseSalary * 1.10;
+    }
+
+    @Override
+    public String getDetails() {
+        return super.getDetails() +
+               "\nProgramming Language: " + programmingLanguage;
+    }
+
+    public String getProgrammingLanguage() {
+        return programmingLanguage;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+
+        if (!(obj instanceof Developer))
+            return false;
+
+        Developer other = (Developer) obj;
+
+        return this.programmingLanguage.equals(
+                   other.programmingLanguage)
+               && this.baseSalary == other.baseSalary;
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(
+            programmingLanguage, baseSalary);
+    }
+}
+
+public class Main {
+
+    public static void processEmployee(Employee emp) {
+
+        System.out.println(emp.getDetails());
+        System.out.println("Calculated Pay: " +
+                           emp.calculatePay());
+
+        if (emp instanceof Manager) {
+
+            Manager m = (Manager) emp;
+
+            System.out.println("Manager Department: " +
+                               m.getDepartment());
+
+        } else if (emp instanceof Developer) {
+
+            Developer d = (Developer) emp;
+
+            System.out.println("Programming Language: " +
+                               d.getProgrammingLanguage());
+        }
+
+        System.out.println("-------------------------");
+    }
+
+    public static void main(String[] args) {
+
+        Employee emp = new Employee("Ahmed", 5000);
+
+        Manager managerObj = new Manager(
+            "Mohamed", 8000, "IT", 2000
+        );
+
+        Developer devObj = new Developer(
+            "Ali", 7000, "Java"
+        );
+
+        System.out.println("Employee Pay: " +
+                           emp.calculatePay());
+
+        System.out.println("Employee Pay with Bonus: " +
+                           emp.calculatePay(1000));
+
+        System.out.println("=========================");
+
+        processEmployee(managerObj);
+        processEmployee(devObj);
+
+        Developer dev1 = new Developer(
+            "Omar", 9000, "Java"
+        );
+
+        Developer dev2 = new Developer(
+            "Omar", 9000, "Java"
+        );
+
+        System.out.println("Using == : " + (dev1 == dev2));
+
+        System.out.println("Using equals(): " +
+                           dev1.equals(dev2));
+    }
+}
