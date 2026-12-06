@@ -1,4 +1,6 @@
 
+package com.mycompany.mavenproject9;
+
 class Employee {
     private int employeeId;
     private String name;
@@ -38,9 +40,8 @@ class Employee {
         return basicSalary;
     }
 
- 
     public double calculateSalary(double bonus) {
-        return basicSalary + bonus;
+        return calculateSalary() + bonus;
     }
 
     public void displayInfo() {
@@ -58,8 +59,8 @@ class Employee {
 }
 
 class Lecturer extends Employee {
-    private String specialization;
-    private int numberOfCourses;
+    private final String specialization;
+    private final int numberOfCourses;
 
     public Lecturer(int employeeId, String name,
                     double basicSalary, String specialization,
@@ -91,8 +92,8 @@ class Lecturer extends Employee {
 }
 
 class AdministrativeEmployee extends Employee {
-    private String department;
-    private int workingHours;
+    private final String department;
+    private final int workingHours;
 
     public AdministrativeEmployee(int employeeId, String name,
                                    double basicSalary,
@@ -164,6 +165,11 @@ public class Main {
         Employee emp = new Lecturer(
             103, "Omar", 12000, "Software Engineering", 2
         );
+
+        System.out.println("Salary through Employee reference: " +
+                           emp.calculateSalary());
+    }
+}
 
         System.out.println("Salary through Employee reference: " +
                            emp.calculateSalary());
